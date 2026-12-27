@@ -1,0 +1,43 @@
+# LabSphere — Implementation Milestones & Checklist
+
+- [x] **Phase 1: Requirements, architecture and database design**
+  - [x] Complete `/docs` (SRS, architecture, RBAC matrix, journeys, ER diagram, schema, API docs, workflow, design system, component hierarchy, business rules, security, testing, milestones)
+- [ ] **Phase 2: Authentication, authorization and institutional hierarchy**
+  - [ ] Monorepo scaffold (`backend/`, `frontend/`, `database/`, `tests/`, `docker-compose.yml`, `.env.example`)
+  - [ ] Prisma MySQL 8 schema covering all 40+ normalized tables
+  - [ ] Auth module (login, refresh rotation, logout, change/forgot/reset password, lockout, rate limit)
+  - [ ] RBAC + lab-scope isolation middleware
+  - [ ] Institutions, departments, laboratories, users, roles, settings, audit logs
+- [ ] **Phase 3: Inventory, assets, consumables and stock movements**
+  - [ ] Categories, catalog, lab inventory, individual assets, consumable batches
+  - [ ] Stock movements with mandatory reason & non-negative constraint
+  - [ ] CSV import/export & QR code generation
+  - [ ] Inter-lab transfer recommendations & workflow
+- [ ] **Phase 4: Equipment requests, maintenance and approval workflows**
+  - [ ] Damage & missing incident reporting (atomic update, no double deduction)
+  - [ ] Maintenance records, warranty tracking, repair-vs-replace analysis
+  - [ ] Multi-line purchase requests, duplicate detection, state machine, approval queue
+- [ ] **Phase 5: Vendor management, quotations and procurement**
+  - [ ] Vendor directory & performance history
+  - [ ] Quotations & comparison (lowest valid highlighted, justified override)
+  - [ ] PO consolidation, lab allocations, approval & issuance, printable view
+- [ ] **Phase 6: Budget management, invoices and financial reconciliation**
+  - [ ] Financial years, dept/lab/category budgets (no double counting)
+  - [ ] Decimal-safe ledger transactions (`RESERVE`, `COMMIT`, `EXPEND`, `RELEASE`)
+  - [ ] Invoices, verification, partial payments & reconciliation
+- [ ] **Phase 7: Goods receipt and automatic inventory updates**
+  - [ ] Atomic GRN processing, partial deliveries, idempotency keys, asset tag generation
+- [ ] **Phase 8: Dashboards, reports, notifications and smart features**
+  - [ ] 5 role-specific live DB dashboards with Recharts
+  - [ ] 14 filterable reports with CSV/Excel export & print support
+  - [ ] Persistent notifications & transactional outbox processor
+  - [ ] Smart reorder, duplicate detection, transfer suggestion, warranty/expiry/budget alerts
+- [ ] **Phase 9: Testing, verification and builds**
+  - [ ] Backend Jest unit & integration tests
+  - [ ] Frontend Vitest unit tests
+  - [ ] Playwright E2E spec
+  - [ ] TypeScript type checking, ESLint, production builds
+- [ ] **Phase 10: Deployment configuration and final documentation**
+  - [ ] Dockerfiles, Docker Compose, Nginx reverse proxy
+  - [ ] Comprehensive seed script (10+ depts, 20+ labs, 200+ catalog, 500+ assets, 15+ vendors, 50+ requests)
+  - [ ] README, setup/deployment/backup guides & final verification report

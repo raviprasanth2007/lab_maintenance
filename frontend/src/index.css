@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Storm & Apricot — Modern Institutional Design System */
+  --background: #D8D5D0;
+  --foreground: #363B43;
+  --card: #F1EBE4;
+  --card-elevated: #F8F4EF;
+  --card-foreground: #363B43;
+  --sidebar: #363B43;
+  --sidebar-dark: #292D34;
+  --sidebar-hover: #454B54;
+  --sidebar-foreground: #F1EBE4;
+  --sidebar-muted: #B9BDC3;
+  --primary: #E6A375;
+  --primary-hover: #D38B5D;
+  --primary-pressed: #C77B4D;
+  --primary-tint: #F4DCCB;
+  --primary-foreground: #363B43;
+  --secondary: #E7E1D9;
+  --secondary-foreground: #363B43;
+  --muted: #62666D;
+  --muted-light: #777D85;
+  --border: #C8C4BE;
+  --input: #C8C4BE;
+  --ring: #E6A375;
+  --success: #3F7652;
+  --success-bg: #DDE9DF;
+  --warning: #93601D;
+  --warning-bg: #F4E4CB;
+  --destructive: #A74444;
+  --destructive-bg: #F3DADA;
+  --info: #526777;
+  --info-bg: #DFE6EB;
+  --chart-1: #E6A375;
+  --chart-2: #363B43;
+  --chart-3: #777D85;
+  --chart-4: #C5A38D;
+  --chart-5: #B9B4AC;
+  --chart-6: #F0C6A8;
+}
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Manrope', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  *:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--card-elevated), 0 0 0 4px var(--primary);
+  }
+
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #B9B4AC;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #969087;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: rgba(185, 189, 195, 0.28);
+}
+.sidebar-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(230, 163, 117, 0.45);
+}
+
+/* Warm Stone / Soft Linen shimmer skeleton */
+.skeleton-shimmer {
+  background: linear-gradient(90deg, #E2DDD5 25%, #ECE7DF 50%, #E2DDD5 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.8s ease-in-out infinite;
+}
+
+/* Subtle geometric scientific line-art background for Storm Grey banners & login */
+.bg-sci-pattern {
+  background-image:
+    radial-gradient(rgba(230, 163, 117, 0.14) 1px, transparent 1px),
+    linear-gradient(to right, rgba(241, 235, 228, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(241, 235, 228, 0.05) 1px, transparent 1px);
+  background-size: 28px 28px, 56px 56px, 56px 56px;
+}
+
+/* Refined Storm & Apricot tables */
+table thead {
+  background-color: #E7E1D9;
+  color: #363B43;
+}
+table thead th {
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+table tbody tr {
+  transition: background-color 150ms ease;
+}
+table tbody tr:hover {
+  background-color: rgba(248, 244, 239, 0.72);
+}
+
+/* Staggered card entrance (150-240ms) */
+.stagger-grid > * {
+  animation: fadeInUp 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.stagger-grid > *:nth-child(2) { animation-delay: 28ms; }
+.stagger-grid > *:nth-child(3) { animation-delay: 56ms; }
+.stagger-grid > *:nth-child(4) { animation-delay: 84ms; }
+.stagger-grid > *:nth-child(5) { animation-delay: 112ms; }
+.stagger-grid > *:nth-child(6) { animation-delay: 140ms; }
+.stagger-grid > *:nth-child(7) { animation-delay: 168ms; }
+.stagger-grid > *:nth-child(8) { animation-delay: 196ms; }
+
+.page-enter {
+  animation: fadeInUp 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  aside, header, .no-print {
+    display: none !important;
+  }
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  body {
+    background: #FFFFFF !important;
+  }
+}
